@@ -2,31 +2,24 @@ pipeline {
     agent any
 
     stages {
-        stage('Checkout') {
+        stage('Checkout Source Code') {
             steps {
+                echo 'Pulling code from Git repository...'
                 checkout scm
-            } cemk,l85
-        }
-
-        stage('Build') {
-            steps {
-                bat '"C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe" first.py'
             }
         }
 
-        stage('Test') {
+        stage('Build & Execute Script') {
             steps {
-                bat 'echo "Executed successfully!"'
+                echo 'Running first.py...'
+                bat 'python first.py'
+            }
+        }
+
+        stage('Code Stability Check') {
+            steps {
+                echo 'Verifying pipeline execution...'
+                bat 'echo "Python script executed successfully!"'
             }
         }
     }
-
-    post {
-        success {
-            echo 'Pipeline Successful!'
-        }
-        failure {
-            echo 'Pipeline Failed!'
-        }
-    }
-}
